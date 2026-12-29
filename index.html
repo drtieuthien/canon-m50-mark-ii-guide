@@ -2784,6 +2784,13 @@ MENU_SECTIONS.forEach(sec => {
 
 // View Switching
 function switchView(viewId, btnEl) {
+  const viewNames = {guideView:'', simulatorView:'mo-phong', presetView:'picture-style', scenariosView:'cai-nhanh'};
+  if (Object.hasOwn(viewNames, viewId)) {
+    const url = new URL(location.href);
+    if (viewNames[viewId]) url.searchParams.set('view', viewNames[viewId]);
+    else url.searchParams.delete('view');
+    try { history.replaceState(null, '', url); } catch (_) {}
+  }
   document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
   if (btnEl) btnEl.classList.add('active');
 
@@ -3059,5 +3066,13 @@ function selectSimItem(idx) {
 </script>
 
 <footer class="container" style="padding-top:20px;color:var(--text-secondary);font-size:13px">Bản hướng dẫn Canon · <a style="color:#93c5fd" href="Huong_dan.html" download>Tải bản HTML offline</a></footer>
+<script>
+(() => {
+  const names = {'picture-style':'presetView','mo-phong':'simulatorView','cai-nhanh':'scenariosView'};
+  const key = new URLSearchParams(location.search).get('view');
+  const view = Object.hasOwn(names, key) ? names[key] : null;
+  if (view) switchView(view, document.querySelector('.mode-btn[data-view="' + view + '"]'));
+})();
+</script>
 </body>
 </html>
