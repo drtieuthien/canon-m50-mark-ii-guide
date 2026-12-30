@@ -722,6 +722,72 @@
     .ps-scene { min-height:0; }
   }
 
+/* SCENE_CSS_START */
+.sg-page-heading { margin:4px 0 14px; }
+.sg-page-heading h2 { font-size:clamp(24px,4vw,34px); line-height:1.2; margin-top:4px; }
+.sg-panel { scroll-margin-top:100px; }
+.sg-panel,.sg-results {
+  background:var(--bg-surface); border:1px solid var(--border-subtle);
+  border-radius:var(--radius-lg); padding:clamp(14px,2.5vw,24px); margin-bottom:14px;
+}
+.sg-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.sg-heading h3 { font-size:clamp(19px,2.4vw,26px); line-height:1.25; }
+.sg-panel > p,.sg-results > p { color:var(--text-secondary); font-size:14px; margin:8px 0 12px; }
+.sg-scenes { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; }
+.sg-tile {
+  text-align:left; display:flex; flex-direction:column; overflow:hidden; cursor:pointer;
+  border:1px solid var(--border-subtle); border-radius:11px; padding:0;
+  color:var(--text-primary); background:var(--bg-card); min-width:0;
+}
+.sg-tile svg { display:block; width:100%; height:auto; aspect-ratio:240/86; }
+.sg-tile-text { padding:8px 10px 10px; display:grid; gap:2px; }
+.sg-tile strong { font-size:15px; line-height:1.25; }
+.sg-tile small { color:var(--text-secondary); font-size:12px; line-height:1.35; }
+.sg-tile[aria-pressed="true"],.sg-chips button[aria-pressed="true"] {
+  border-color:#fbbf24; box-shadow:inset 0 0 0 1px #fbbf24; background:#332b18;
+}
+.sg-tile:hover,.sg-link:hover,.sg-more:hover,.sg-chips button:hover { border-color:#fbbf24; }
+.sg-link,.sg-more,.sg-chips button {
+  color:var(--text-primary); background:var(--bg-card); border:1px solid var(--border-subtle);
+  border-radius:9px; cursor:pointer; font:inherit; font-size:14px; padding:8px 12px; min-height:40px;
+}
+.sg-link { color:#fde68a; }
+.sg-results { scroll-margin-top:100px; }
+.sg-refine { border-top:1px solid var(--border-subtle); padding-top:10px; }
+.sg-refine summary { cursor:pointer; font-size:14px; font-weight:650; min-height:32px; }
+.sg-refine-label { color:var(--text-secondary); font-size:13px; margin:8px 0 5px; }
+.sg-chips { display:flex; flex-wrap:wrap; gap:6px; }
+.sg-chips button { min-height:36px; padding:5px 10px; font-size:13px; }
+.sg-more { display:block; width:100%; margin:12px 0; color:#fde68a; font-weight:700; }
+.sg-match { background:#292416; color:#fde68a; border-left:3px solid #eab308;
+  border-radius:6px; padding:8px 10px; font-size:13px; margin:9px 0; }
+.sg-card-heading { padding:14px 16px 8px; }
+.sg-card-heading h3 { font-size:20px; line-height:1.3; margin:4px 0; }
+.sg-card-heading .sg-match { margin-bottom:4px; }
+.sg-setup { display:flex; flex-wrap:wrap; gap:6px 12px; font-size:13px;
+  color:var(--text-secondary); margin:8px 0; }
+.sg-setup b { color:var(--text-primary); }
+.sg-panel [hidden],.sg-results [hidden],.sg-more[hidden],.ps-tools[hidden] { display:none !important; }
+.sg-empty { grid-column:1/-1; padding:18px; border:1px solid var(--border-subtle);
+  border-radius:10px; color:var(--text-secondary); }
+.sg-group-head { grid-column:1/-1; display:flex; align-items:baseline; gap:10px;
+  flex-wrap:wrap; border-bottom:1px solid var(--border-subtle); padding:10px 0 5px; }
+.sg-group-head h4 { font-size:19px; color:#fde68a; }
+.sg-group-head span { color:var(--text-secondary); font-size:13px; }
+.sg-copy-row { margin:10px 0; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.sg-tile:focus-visible,.sg-link:focus-visible,.sg-more:focus-visible,.sg-chips button:focus-visible {
+  outline:2px solid #fbbf24; outline-offset:2px;
+}
+@media(max-width:760px) {
+  .sg-scenes { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+  .sg-tile-text { padding:7px 8px 8px; }
+  .sg-tile strong { font-size:14px; }
+  .sg-tile small { font-size:11px; }
+  .sg-heading { align-items:flex-start; }
+  .sg-link,.sg-more,.sg-chips button { min-height:42px; }
+}
+
+/* SCENE_CSS_END */
 
 /* Responsive navigation and touch targets for the published site. */
 .nav-short { display:none; }
@@ -864,13 +930,22 @@
 
 
   <section id="presetView" aria-labelledby="ps-title">
-    <div class="ps-intro">
-      <div class="ps-kicker">CANON EOS M50 MARK II · TRA CỨU OFFLINE</div>
-      <h2 id="ps-title">Picture Style theo bối cảnh</h2>
-      <p>Chọn màu gần với cảnh đang chụp, mở hướng dẫn cài và chạm ảnh để xem công thức gốc. Các công thức sưu tầm được quy đổi thành điểm bắt đầu trên máy. Thư mục nguồn chứa ảnh công thức, chưa có tệp Picture Style .pf2/.pf3 để nạp trực tiếp.</p>
-      <div class="ps-note">Picture Style và cân bằng trắng (WB) là hai thiết lập riêng. User Def. 1–3 lưu kiểu ảnh và thông số của kiểu đó. Khi đổi công thức, hãy đặt lại WB, WB Shift và thông số phơi sáng nếu cần.</div>
+    <div class="sg-page-heading">
+      <div class="ps-kicker">CANON EOS M50 MARK II · THƯ VIỆN MÀU</div>
+      <h2 id="ps-title">Chọn Picture Style theo cảnh</h2>
     </div>
-    <details class="ps-instructions" open>
+    <!-- SCENE_PANEL_START -->
+<section class="sg-panel" id="sg-panel" aria-labelledby="sg-title">
+  <div class="sg-heading">
+    <div><div class="ps-kicker">CHỌN THEO DẤU HIỆU THỰC TẾ</div>
+    <h3 id="sg-title">Bạn đang đứng ở bối cảnh nào?</h3></div>
+    <button type="button" class="sg-link" id="sg-browse">Xem cả 41 công thức</button>
+  </div>
+  <p>Nhìn hướng sáng và cảnh phía sau, chạm hình giống nơi bạn đang chụp. Gợi ý dựa trên ảnh mẫu, hãy kiểm tra WB bằng một ảnh thử.</p>
+  <div class="sg-scenes" id="sg-scenes"></div>
+</section>
+<!-- SCENE_PANEL_END -->
+    <details class="ps-instructions">
       <summary>⚡ Cách cài nhanh trên máy ảnh</summary>
       <div class="ps-steps">
         <div class="ps-step"><b>1 · Chọn kiểu ảnh</b><span class="ps-path">MENU → Shooting → Picture Style</span><p>Chọn Portrait, Landscape, Neutral hoặc Standard theo thẻ. Để lưu, chọn User Def. 1–3 → INFO → SET tại Picture Style → chọn kiểu nền.</p></div>
@@ -888,13 +963,29 @@
         <a href="https://cam.start.canon/en/C007/manual/html/UG-06_Shooting-1_0110.html" target="_blank" rel="noopener">Canon · Dịch WB</a>
       </div>
     </details>
-    <div class="ps-tools">
+<!-- SCENE_RESULTS_START -->
+<div class="sg-results" id="sg-results" tabindex="-1">
+  <div class="sg-heading">
+    <div><div class="ps-kicker" id="sg-kicker"></div><h3 id="sg-result-title"></h3></div>
+    <button type="button" class="sg-link" id="sg-reset" hidden>↑ Đổi bối cảnh</button>
+  </div>
+  <p id="sg-result-tip"></p>
+  <p class="ps-count" id="ps-count" aria-live="polite"></p>
+  <details class="sg-refine" id="sg-refine" hidden>
+    <summary>Thu hẹp theo màu và chủ thể</summary>
+    <div class="sg-refine-label">Màu bạn muốn</div><div class="sg-chips" id="sg-looks"></div>
+    <div class="sg-refine-label">Chủ thể</div><div class="sg-chips" id="sg-subjects"></div>
+  </details>
+</div>
+<!-- SCENE_RESULTS_END -->
+    <div class="ps-tools" id="ps-tools" hidden>
       <label for="ps-search"><strong>Tìm theo cảnh hoặc tên màu</strong></label>
       <input id="ps-search" type="search" placeholder="Ví dụ: áo dài, cửa sổ, buổi tối, 5200 K">
       <div class="ps-filters" id="ps-filters" aria-label="Lọc bối cảnh"></div>
-      <p class="ps-count" id="ps-count" aria-live="polite"></p>
     </div>
     <div class="ps-grid" id="ps-grid"></div>
+    <button type="button" class="sg-more" id="sg-more" hidden></button>
+    <button type="button" class="sg-more" id="sg-bottom" hidden>↑ Chọn bối cảnh khác</button>
     <div class="ps-instructions" style="margin-top:16px">
       <strong>Ảnh tham khảo ống kính</strong>
       <p>Ảnh 12 chỉ gợi ý ống kính và không chứa công thức Picture Style.</p>
@@ -2784,7 +2875,7 @@ MENU_SECTIONS.forEach(sec => {
 
 // View Switching
 function switchView(viewId, btnEl) {
-  const viewNames = {guideView:'', simulatorView:'mo-phong', presetView:'picture-style', scenariosView:'cai-nhanh'};
+  const viewNames = {guideView:'huong-dan', simulatorView:'mo-phong', presetView:'picture-style', scenariosView:'cai-nhanh'};
   if (Object.hasOwn(viewNames, viewId)) {
     const url = new URL(location.href);
     if (viewNames[viewId]) url.searchParams.set('view', viewNames[viewId]);
@@ -3000,6 +3091,7 @@ function selectSimItem(idx) {
   }
   function card(r,i) {
     const tags=r.tags.map(t=>labels[t]).join(' · ');
+    const reason=guideReason(i);
     const notes=[];
     if(r.ids[0] <= 7) notes.push('Mã “Chế độ màu” trên ảnh được diễn giải thành WB Shift. Độ sắc nét được dùng làm giá trị Strength gợi ý.');
     if(r.detail !== null) notes.push('Ảnh ghi “Độ chi tiết/Chi tiết” ' + signed(r.detail) + '. Chưa rõ tương ứng Fineness hay Threshold.');
@@ -3011,27 +3103,165 @@ function selectSimItem(idx) {
     const table=rowsFor(r).map(v=>'<tr><th scope="row">' + v[0] + '</th><td>' + v[1] + '</td></tr>').join('');
     const sourceButtons=r.ids.map(id=>'<button type="button" data-source="' + id + '" data-recipe="' + i + '">' + (originals[id].label || 'Ảnh ' + id) + '</button>').join('');
     return '<article class="ps-card">' +
+      '<div class="sg-card-heading"><div class="ps-tags">' + tags + '</div><h3>' + r.name + '</h3>' +
+      (reason ? '<div class="sg-match">Vì sao hợp cảnh · '+reason+'</div>' : '') + '</div>' +
       '<button type="button" class="ps-photo" data-source="' + (r.cover || r.ids[0]) + '" data-recipe="' + i + '" aria-label="Phóng to ảnh tham khảo"><img loading="lazy" data-img="' + (r.cover || r.ids[0]) + '" alt="Ảnh công thức ' + r.name + '"><span>⛶ Xem ảnh gốc</span></button>' +
-      '<div class="ps-body"><div class="ps-tags">' + tags + '</div><h3>' + r.name + '</h3><p class="ps-scene">' + r.scene + '</p>' +
+      '<div class="ps-body"><p class="ps-scene">' + r.scene + '</p>' +
       '<div class="ps-quick"><div class="ps-value"><small>Picture Style</small><strong>' + baseLabel(r) + '</strong></div><div class="ps-value"><small>White balance</small><strong>' + (r.wb || r.k + ' K') + '</strong></div>' +
       '<div class="ps-value"><small>WB Shift</small><strong>' + shiftLabel(r) + '</strong></div><div class="ps-value"><small>Contrast / Saturation</small><strong>' + signed(r.contrast) + ' / ' + signed(r.sat) + '</strong></div></div>' +
+      guideSetup(r) + '<div class="sg-copy-row"><button type="button" class="ps-action primary" data-copy="' + i + '">Sao chép thông số</button><span class="ps-small" aria-live="polite" id="ps-status-' + i + '"></span></div>' +
       '<div class="ps-sources"><span class="ps-small">Ảnh gốc</span>' + sourceButtons + '</div>' +
       '<details><summary>⚙ Xem cách cài từng thông số</summary><table class="ps-table"><tbody>' + table + '</tbody></table>' +
       '<div class="ps-small">Vị trí ô vuông trong WB Shift/Bkt.</div>' + plot(r) +
       (notes.length ? '<div class="ps-note">' + notes.join('<br>') + '</div>' : '') +
-      '<div class="ps-actions"><button type="button" class="ps-action primary" data-copy="' + i + '">Sao chép thông số</button><span class="ps-small" aria-live="polite" id="ps-status-' + i + '"></span></div></details></div></article>';
+      '</details></div></article>';
+  }
+/* SCENE_JS_START */
+  const guideScenes = [
+    {id:'back', title:'Ngược sáng', cue:'Mặt tối, tóc có viền nắng', tip:'Đặt nguồn sáng phía sau chủ thể. Đo sáng trên mặt và kiểm tra vùng trời bị cháy.',
+      items:[[24,'Viền nắng sau tóc, nền tối.'],[30,'Ngược sáng trên phố, màu điện ảnh trầm.'],[16,'Nắng xuyên tán cây, chân dung dịu.'],[32,'Hoa lá và ánh sáng mềm, hơi mơ màng.'],[19,'Nắng ấm trên da và trang phục.'],[11,'Áo sáng màu và nền sáng.']]},
+    {id:'sun', title:'Nắng trực tiếp', cue:'Bóng rõ, trời sáng', tip:'Tìm vùng sáng trên mặt và áo. Nếu quá gắt, xoay người hoặc tìm bóng râm.',
+      items:[[33,'Màu hoa và lá tươi dưới nắng.'],[16,'Nắng xuyên tán cây, da sáng.'],[26,'Chân dung sáng trên nền cây tối.'],[27,'Ánh sáng ven biển, màu phim dịu.'],[19,'Nắng ấm và trang phục sáng.'],[3,'Trang phục xanh và hoa ban ngày.'],[13,'Món ăn, hoa và sinh hoạt có nắng.'],[11,'Áo dài trắng và hoa sáng màu.'],[40,'Chân dung ngoài trời với nền sáng.']]},
+    {id:'shade', title:'Bóng cây / vườn', cue:'Lá xanh, sáng tản đều', tip:'Quan sát màu xanh hắt lên da. Chụp thử và chỉnh WB nếu da bị ám xanh.',
+      items:[[0,'Vườn nắng, chủ thể đứng trong bóng râm.'],[5,'Nền lá xanh và ánh sáng trong.'],[31,'Bóng cây với sắc lạnh, tương phản thấp.'],[35,'Tán cây và tông film xanh.'],[29,'Hoa và lá với màu nhẹ, ít tương phản.'],[34,'Chân dung công viên tươi sáng.'],[2,'Chân dung dưới tán cây hoặc cạnh cửa sổ.'],[20,'Ánh sáng tự nhiên, màu da mềm.'],[25,'Cây xanh và màu chân dung như tranh.'],[32,'Hoa lá và màu mơ màng.']]},
+    {id:'window', title:'Cửa sổ / trong nhà', cue:'Sáng một phía, nền nội thất', tip:'Đứng gần cửa sổ, tránh trộn nhiều màu đèn. Kiểm tra sắc da trước khi cố định WB.',
+      items:[[1,'Ánh cửa sổ ấm, màu phim.'],[17,'Ánh sáng cửa sổ và hoa trong nhà.'],[14,'Chân dung nhẹ hoặc áo dài cạnh cửa sổ.'],[22,'Chân dung trắng hồng trong ánh sáng ấm.'],[23,'Da sáng hồng, dùng AWB ưu tiên trắng.'],[37,'Không khí quán và màu vintage.'],[38,'Chân dung trong quán, sắc ấm nhẹ.'],[39,'Chân dung trong nhà, da sáng.'],[18,'Ánh sáng ấm, màu film chân dung.'],[7,'Hậu cảnh và ánh sáng dịu.'],[20,'Ánh sáng tự nhiên hoặc đèn phòng ấm.']]},
+    {id:'rain', title:'Trời râm / mưa', cue:'Mây phủ, bóng mềm, đường ướt', tip:'Giữ chi tiết vùng trời và mặt đường. Màu trầm thường hợp khi muốn giữ không khí ngày mưa.',
+      items:[[28,'Ô và phố ngày mưa, màu trầm.'],[12,'Cổ phục dưới trời râm hoặc mưa nhẹ.'],[29,'Màu nhẹ và ít tương phản.'],[10,'Chân dung trầm với nền tối.'],[2,'Ánh sáng mềm dưới tán cây.']]},
+    {id:'city', title:'Phố / kiến trúc', cue:'Tường, đường, bóng đổ', tip:'Chọn theo màu nền và hướng nắng trên phố. Nếu chụp người, ưu tiên sắc da.',
+      items:[[15,'Phố có nắng, kiến trúc và bóng đổ.'],[8,'Kiến trúc và nền xanh đậm kiểu film.'],[30,'Phố ngược sáng, màu điện ảnh.'],[13,'Đời thường và chi tiết có nắng.'],[7,'Chân dung với hậu cảnh ánh sáng dịu.'],[37,'Không khí quán và màu vintage.'],[12,'Mái gỗ, cổ phục và trời râm.']]},
+    {id:'night', title:'Tối / đèn nhân tạo', cue:'Đèn phố, bokeh, dây đèn', tip:'Nhìn màu đèn chiếu lên mặt. Thử WB trên da và kiểm tra tốc độ để tránh nhòe.',
+      items:[[4,'Giờ xanh và ánh đèn trang trí.'],[9,'Phố tối, đèn xe và bokeh.'],[6,'Dây đèn, cây thông và ánh sáng vàng đỏ.'],[10,'Nền tối hoặc trang phục đen.']]},
+    {id:'coast', title:'Biển / cảnh rộng', cue:'Trời, nước, đường chân trời', tip:'Chọn cảnh rộng nếu muốn trời và nước nổi bật. Với chân dung biển, kiểm tra vùng sáng trên mặt.',
+      items:[[21,'Phong cảnh với trời và cây xanh rõ màu.'],[27,'Chân dung ven biển, màu phim dịu.'],[40,'Chân dung trên bãi biển, màu nhẹ.'],[3,'Trang phục và hoa trong ánh sáng ban ngày.'],[33,'Màu tươi cho cảnh nhiều hoa lá.'],[13,'Cảnh đời thường có ánh sáng tự nhiên.']]}
+  ];
+  const guideLookLabels = {all:'Mọi màu',clear:'Trong sáng',warm:'Ấm / film',cinema:'Trầm / điện ảnh',vivid:'Màu nổi bật'};
+  const guideSubjectLabels = {all:'Mọi chủ thể',portrait:'Chân dung',dress:'Áo dài / cổ phục',scene:'Cảnh / đời thường'};
+  const guideLooks = [
+    'clear','warm','clear','vivid','cinema','clear','vivid','warm','cinema','cinema',
+    'cinema','clear','cinema','vivid','clear','vivid','clear','clear','warm','warm',
+    'clear','vivid','clear','clear','clear','warm','clear','warm','cinema','clear',
+    'cinema','cinema','clear','vivid','clear','warm','clear','warm','warm','clear','clear'
+  ];
+  const guidePrimary = [
+    'shade','window','shade','sun','night','shade','night','window','city','night',
+    'night','sun','rain','sun','window','city','sun','window','window','sun',
+    'window','coast','window','window','back','shade','sun','coast','rain','shade',
+    'back','shade','shade','sun','shade','shade','sun','window','window','window','coast'
+  ];
+  const guideStarters = [[20,'Ánh sáng tự nhiên hoặc đèn phòng ấm.'],[0,'Chân dung trong bóng râm ở vườn.'],[21,'Cảnh rộng với trời và cây xanh.']];
+  let guideScene=null, guideBrowse=false, guideLook='all', guideSubject='all', guideExpanded=false;
+  function guideReason(i) {
+    if(guideBrowse) return '';
+    const items=guideScene ? guideScenes.find(s=>s.id===guideScene).items : guideStarters;
+    const hit=items.find(v=>v[0]===i);
+    return hit ? hit[1] : '';
+  }
+  function guideSetup(r) {
+    const sharp=r.sharp===null?'mặc định':r.sharp<0?'giảm 1 nấc (gợi ý)':r.sharp;
+    const fin=r.fineness ?? 'mặc định', threshold=r.threshold ?? 'mặc định';
+    const tone=r.tone===null?'mặc định':signed(r.tone);
+    return '<div class="sg-setup"><span><b>Nét</b> '+sharp+'</span><span><b>Mịn</b> '+fin+'</span><span><b>Ngưỡng</b> '+threshold+'</span><span><b>Tông</b> '+tone+'</span></div>';
+  }
+  function guideSubjectMatch(r,i) {
+    if(guideSubject==='all') return true;
+    if(guideSubject==='dress') return r.tags.includes('trang-phuc');
+    if(guideSubject==='portrait') return r.tags.includes('chan-dung');
+    return !r.tags.includes('chan-dung') || [3,8,15,21].includes(i);
+  }
+  function guideArtwork(id) {
+    const sun=(x,y,r=14)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#ffe19a"/>';
+    const hills='<path d="M0 66 Q50 43 95 62 T180 53 T240 59 V86 H0Z" fill="#527a67"/><path d="M0 76 Q60 59 120 73 T240 66 V86 H0Z" fill="#344f46"/>';
+    const person='<circle cx="120" cy="43" r="10" fill="#283341"/><path d="M100 86 Q100 55 120 55 Q140 55 141 86Z" fill="#283341"/>';
+    const tree=(x,y,s=1)=>'<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-3 30 L-2 5 H3 L5 30Z" fill="#554537"/><circle cx="0" cy="0" r="18" fill="#3e7058"/><circle cx="-11" cy="8" r="12" fill="#507d5b"/><circle cx="10" cy="7" r="13" fill="#679065"/></g>';
+    const buildings='<path d="M0 72 V26 H27 V15 H52 V44 H71 V29 H94 V72 H106 V18 H131 V33 H151 V10 H176 V38 H195 V24 H220 V40 H240 V86 H0Z" fill="#48596b"/>';
+    const windows='<path d="M9 36h8m-8 11h8m17-20h9m-9 12h9m35 0h9m30-9h8m-8 12h8m35-20h9m-9 12h9m33 5h8m-8 12h8m31-4h9" stroke="#e9bb68" stroke-width="4"/>';
+    const skies={back:['#e7ae6b','#c98865'],sun:['#7dbbdd','#e2d9a3'],shade:['#8ab6a0','#b1c79a'],window:['#748a9f','#ad967c'],rain:['#637988','#9ba8ae'],city:['#88a9be','#d9c5a2'],night:['#17233d','#41406a'],coast:['#8ac2dc','#e5d8ad']};
+    const c=skies[id];
+    let art='';
+    if(id==='back') art=sun(125,34,20)+hills+person;
+    if(id==='sun') art=sun(190,20,15)+hills+person+'<path d="M118 79l42 7h-40Z" fill="#263947" opacity=".7"/>';
+    if(id==='shade') art=hills+tree(22,28,1.6)+tree(214,24,1.7)+tree(57,36,1)+person;
+    if(id==='window') art='<rect x="40" y="8" width="160" height="67" rx="3" fill="#d6c39d"/><rect x="46" y="14" width="148" height="55" fill="#9ec6cf"/><path d="M46 55Q90 35 128 52T194 45V69H46Z" fill="#6e9986"/><path d="M120 14v55M46 43h148" stroke="#66594e" stroke-width="5"/>'+person;
+    if(id==='rain') art='<path d="M20 24q12-19 30-5 22-18 41 0 21-8 29 8H20Z M140 18q13-15 26-4 19-13 35 1 20-5 28 8h-89Z" fill="#465968"/><path d="M29 35l-6 10m29-12l-6 11m32-9l-6 10m37-13l-6 11m45-10l-6 11m34-8l-6 11m35-15l-6 11m23-2l-6 10" stroke="#c4dbe3" stroke-width="2"/><path d="M0 68H240V86H0Z" fill="#455b66"/><path d="M18 76h47m40 5h59m20-9h40" stroke="#98b0b9" stroke-width="2"/>';
+    if(id==='city') art=buildings+'<path d="M0 72H240V86H0Z" fill="#49505a"/><path d="M19 39h8m10-11h8m29 10h9m30-10h8m28-8h8m27 13h9m30 3h9" stroke="#dbcfad" stroke-width="4"/>';
+    if(id==='night') art=buildings+windows+'<circle cx="205" cy="13" r="7" fill="#f5e8ba"/><path d="M0 72H240V86H0Z" fill="#252b3d"/><circle cx="35" cy="67" r="4" fill="#f6ae58"/><circle cx="173" cy="65" r="5" fill="#ffcd70"/>';
+    if(id==='coast') art=sun(183,19,13)+'<path d="M0 49H240V86H0Z" fill="#4b91a7"/><path d="M0 63q40-6 80 0t80 0 80 0" stroke="#b8dfe0" stroke-width="3" fill="none"/><path d="M0 75q80-9 145 0t95-1v12H0Z" fill="#d6b782"/>';
+    return '<svg viewBox="0 0 240 86" aria-hidden="true" focusable="false"><defs><linearGradient id="sgSky-'+id+'" x2="0" y2="1"><stop stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient></defs><rect width="240" height="86" fill="url(#sgSky-'+id+')"/>'+art+'</svg>';
+  }
+  function guideUpdateControls() {
+    $('sg-scenes').querySelectorAll('[data-scene]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scene===guideScene)));
+    $('sg-browse').setAttribute('aria-pressed',String(guideBrowse));
+    $('sg-reset').hidden=!guideScene && !guideBrowse;
+    $('sg-bottom').hidden=!guideScene && !guideBrowse;
+    $('sg-refine').hidden=!guideScene;
+    $('ps-tools').hidden=!guideBrowse;
+    for(const [id,labels,current] of [['sg-looks',guideLookLabels,guideLook],['sg-subjects',guideSubjectLabels,guideSubject]]) {
+      $(id).innerHTML=Object.entries(labels).map(([key,label])=>'<button type="button" data-value="'+key+'" aria-pressed="'+(key===current)+'">'+label+'</button>').join('');
+    }
+  }
+  function guideReset(browse=false) {
+    guideScene=null;guideBrowse=browse;guideLook='all';guideSubject='all';guideExpanded=false;
+    filter='all';$('ps-search').value='';render();
+  }
+  function guideScroll(id) {
+    $(id).scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  }
+  function initSceneGuide() {
+    $('sg-browse').textContent='Xem cả '+recipes.length+' công thức';
+    $('sg-scenes').innerHTML=guideScenes.map(s=>'<button type="button" class="sg-tile" data-scene="'+s.id+'" aria-pressed="false">'+guideArtwork(s.id)+'<span class="sg-tile-text"><strong>'+s.title+'</strong><small>'+s.cue+'</small></span></button>').join('');
+    $('sg-scenes').addEventListener('click',e=>{
+      const b=e.target.closest('[data-scene]');if(!b)return;
+      guideScene=b.dataset.scene;guideBrowse=false;guideLook='all';guideSubject='all';guideExpanded=false;
+      filter='all';$('ps-search').value='';$('sg-refine').open=false;render();guideScroll('sg-results');
+    });
+    $('sg-browse').onclick=()=>{guideReset(true);guideScroll('sg-results');};
+    $('sg-reset').onclick=()=>{guideReset();guideScroll('sg-panel');};
+    $('sg-bottom').onclick=()=>{guideReset();guideScroll('sg-panel');};
+    $('sg-more').onclick=()=>{guideExpanded=!guideExpanded;render();if(!guideExpanded)guideScroll('sg-results');};
+    $('sg-looks').addEventListener('click',e=>{
+      const b=e.target.closest('[data-value]');if(!b)return;
+      guideLook=b.dataset.value;guideExpanded=false;render();
+    });
+    $('sg-subjects').addEventListener('click',e=>{
+      const b=e.target.closest('[data-value]');if(!b)return;
+      guideSubject=b.dataset.value;guideExpanded=false;render();
+    });
   }
   function render() {
+    guideUpdateControls();
+    const scene=guideScenes.find(s=>s.id===guideScene);
     const q=normal($('ps-search').value).trim().replace(/\s+K$/i,'k');
-    const list=recipes.map((r,i)=>({r,i})).filter(({r})=>{
-      const hay=normal([r.name,r.scene,r.base,r.wb || r.k,r.k ? r.k+' K' : '',r.shift,r.tags.map(t=>labels[t]).join(' '),r.ids.join(' '),r.extra].join(' ')).replace(/\s+k\b/g,'k');
-      return (filter==='all'||r.tags.includes(filter)) && (!q || hay.includes(q) || hay.includes(q.replace(/\s+k\b/g,'k')));
-    });
-    $('ps-grid').innerHTML=list.length ? list.map(({r,i})=>card(r,i)).join('') : '<div class="ps-empty">Không có công thức phù hợp. Hãy đổi từ khóa hoặc chọn Tất cả.</div>';
+    let list=recipes.map((r,i)=>({r,i}));
+    if(guideBrowse) {
+      list=list.filter(({r})=>{
+        const hay=normal([r.name,r.scene,r.base,r.wb || r.k,r.k ? r.k+' K' : '',r.shift,r.tags.map(t=>labels[t]).join(' '),r.ids.join(' '),r.extra].join(' ')).replace(/\s+k\b/g,'k');
+        return (filter==='all'||r.tags.includes(filter)) && (!q || hay.includes(q) || hay.includes(q.replace(/\s+k\b/g,'k')));
+      });
+    } else {
+      const items=scene ? scene.items : guideStarters;
+      list=items.map(([i])=>({r:recipes[i],i})).filter(({r,i})=>
+        (guideLook==='all'||guideLooks[i]===guideLook) && guideSubjectMatch(r,i));
+    }
+    $('sg-kicker').textContent=guideBrowse?'THƯ VIỆN':scene?'GỢI Ý THEO BỐI CẢNH':'BẮT ĐẦU NHANH';
+    $('sg-result-title').textContent=guideBrowse?'Tất cả công thức':scene?scene.title:'Ba lựa chọn để bắt đầu';
+    $('sg-result-tip').textContent=guideBrowse?'Tìm theo tên, Kelvin hoặc lọc theo chủ thể.':scene?scene.tip:'Chọn một bối cảnh phía trên để xem các công thức sát với cảnh của bạn hơn.';
+    const total=list.length;
+    const visible=guideBrowse||guideExpanded?list:list.slice(0,3);
+    const cards=guideBrowse ? guideScenes.map(scene=>{
+      const group=visible.filter(({i})=>guidePrimary[i]===scene.id);
+      return group.length ? '<div class="sg-group-head"><h4>'+scene.title+'</h4><span>'+scene.cue+'</span></div>'+group.map(({r,i})=>card(r,i)).join('') : '';
+    }).join('') : visible.map(({r,i})=>card(r,i)).join('');
+    $('ps-grid').innerHTML=visible.length ? cards :
+      '<div class="sg-empty">Chưa có công thức khớp bộ lọc này. Hãy chọn Mọi màu hoặc Mọi chủ thể.</div>';
     $('ps-grid').querySelectorAll('img[data-img]').forEach(img=>{img.src=originals[img.dataset.img].preview;});
-    $('ps-count').textContent='Hiển thị ' + list.length + ' / ' + recipes.length + ' công thức · ảnh và khung hình tham khảo';
+    $('ps-count').textContent='Hiển thị '+visible.length+' / '+total+' công thức';
     $('ps-filters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
+    $('sg-more').hidden=guideBrowse || total<=3;
+    $('sg-more').textContent=guideExpanded?'Thu gọn':'Xem thêm '+(total-3)+' công thức cho cảnh này';
   }
+
+/* SCENE_JS_END */
   $('ps-filters').innerHTML=Object.entries(labels).map(([k,v])=>'<button class="ps-chip" type="button" data-filter="' + k + '" aria-pressed="' + (k==='all') + '">' + v + '</button>').join('');
   $('ps-filters').addEventListener('click',e=>{
     const b=e.target.closest('[data-filter]'); if(!b)return;
@@ -3070,6 +3300,7 @@ function selectSimItem(idx) {
     if(b.dataset.source)openImage(recipes[Number(b.dataset.recipe)].ids,Number(b.dataset.source));
     if(b.dataset.copy!==undefined)copyRecipe(Number(b.dataset.copy));
   });
+  initSceneGuide();
   render();
 })();
 </script>
@@ -3077,8 +3308,8 @@ function selectSimItem(idx) {
 <footer class="container" style="padding-top:20px;color:var(--text-secondary);font-size:13px">Bản hướng dẫn Canon · <a style="color:#93c5fd" href="Huong_dan.html" download>Tải bản HTML offline</a></footer>
 <script>
 (() => {
-  const names = {'picture-style':'presetView','mo-phong':'simulatorView','cai-nhanh':'scenariosView'};
-  const key = new URLSearchParams(location.search).get('view');
+  const names = {'huong-dan':'guideView','picture-style':'presetView','mo-phong':'simulatorView','cai-nhanh':'scenariosView'};
+  const key = new URLSearchParams(location.search).get('view') || 'picture-style';
   const view = Object.hasOwn(names, key) ? names[key] : null;
   if (view) switchView(view, document.querySelector('.mode-btn[data-view="' + view + '"]'));
 })();
